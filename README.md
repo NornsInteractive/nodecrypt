@@ -2,6 +2,26 @@
 
 🌐 **[English README](README_EN.md)**
 
+## 本仓库与首次体验
+
+这是 [NodeCrypt 上游项目](https://github.com/shuaiplus/NodeCrypt) 的镜像/分支，不是另一个独立开发的聊天协议。NodeCrypt 面向临时多方聊天，房间名称、用户名和密码用于建立会话；不适合必须保留永久历史的团队工具。以下原项目的加密架构是设计描述，不等于独立安全审计、匿名性保证或可信身份认证。对敏感通信应先独立审核密钥交换、认证、元数据和端点安全。
+
+安装 Node.js/npm（选择与 Vite 和 Wrangler 兼容的版本），使用隔离本地环境：
+
+```bash
+git clone https://github.com/NornsInteractive/nodecrypt.git
+cd nodecrypt
+npm ci
+npm run build
+npm run dev
+```
+
+打开 Wrangler 打印的本地地址。两位虚拟用户分别输入 `alice-demo`、`bob-demo`，使用相同节点/房间名称 `local-room` 与同一个仅本地使用的随机强密码，点击加入后发送无敏感内容的文本。另一方应看到文本。迟到访客按设计不会看到旧消息；重新进入时应重新核对密码与成员。不要把用户名视作真实身份，也不应公开分享密码。
+
+生产部署需要自己的 Cloudflare 账号、Worker 和 Durable Object 配置及 HTTPS；保留已有资源绑定。Docker 路径上游标为不稳定；无 HTTPS 可能导致密钥传输失败。先检查现代浏览器的 Web Crypto 支持、WebSocket 连接，以及两端是否在相同 Worker/房间/密码环境。既有 workflow 及上游同步选项应在自己的 fork 单独检查，不保证本镜像会自动同步。
+
+源码：[client/](client/)（浏览器界面与加密逻辑）、[worker/](worker/)（Workers）、[server/](server/)（Node WebSocket 备选）、[package.json](package.json)、[wrangler.toml](wrangler.toml)。保留上游 ISC [许可](LICENSE)；本次 README 未运行生产部署或安全审计。
+
 ## 🚀 部署说明
 
 ### 方法一：一键部署到 Cloudflare Workers
