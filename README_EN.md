@@ -2,6 +2,26 @@
 
 🌐 **[中文版 README](README.md)**
 
+## About this repository and first local chat
+
+This is a mirror/fork of [upstream NodeCrypt](https://github.com/shuaiplus/NodeCrypt), not a separately invented protocol. It targets temporary multi-party chat using a room/node name, display name and password, rather than permanent team archives. The upstream cryptographic architecture below describes intended design; it does not constitute an independent security audit, verified real-world identity or anonymity guarantee. Assess authentication, key exchange, metadata and endpoint safety before relying on sensitive communications.
+
+Install Node.js/npm compatible with Vite/Wrangler and use a disposable local environment:
+
+```bash
+git clone https://github.com/NornsInteractive/nodecrypt.git
+cd nodecrypt
+npm ci
+npm run build
+npm run dev
+```
+
+Open Wrangler's local URL with two fictional users, `alice-demo` and `bob-demo`, using the same room/node name `local-room` and a strong local-only random password. Join and exchange non-sensitive text; each user should receive it. Late joiners do not receive prior messages by design. Recheck password/participants when joining again. Usernames do not establish real-world identity; never publish the room password.
+
+Production requires your own Cloudflare account, Worker/Durable Object bindings and HTTPS. Upstream identifies the Docker path as unstable; without HTTPS key transfer may fail. Troubleshoot modern-browser Web Crypto support, WebSocket connectivity and whether both clients use the same Worker, room and password. Confirm upstream-sync workflows independently in your own fork; this mirror does not promise automatic synchronization.
+
+Source: [client/](client/) (browser UI and cryptography), [worker/](worker/) (Workers), [server/](server/) (Node WebSocket alternative), [package.json](package.json), [wrangler.toml](wrangler.toml). Original ISC [license](LICENSE) retained. No production deployment or security audit was run for this documentation.
+
 ## 🚀 Deployment Instructions
 
 ### Method 1: One-Click Deploy to Cloudflare Workers
